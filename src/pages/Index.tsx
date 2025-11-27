@@ -14,27 +14,37 @@ import Footer from "@/components/Footer";
 import LanguageToggle from "@/components/LanguageToggle";
 import ThemeToggle from "@/components/ThemeToggle";
 
+export type Language = "bn" | "en";
+
 const Index = () => {
-  const [language, setLanguage] = useState<"bn" | "en">("bn");
+  const [language, setLanguage] = useState<Language>("bn");
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
+  // Apply theme class to <html>
   useEffect(() => {
-    // Apply theme to document
+    const root = document.documentElement;
     if (theme === "dark") {
-      document.documentElement.classList.add("dark");
+      root.classList.add("dark");
     } else {
-      document.documentElement.classList.remove("dark");
+      root.classList.remove("dark");
     }
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
+
+  const toggleLanguage = () => {
+    setLanguage((prev) => (prev === "bn" ? "en" : "bn"));
   };
 
   return (
     <div className="min-h-screen bg-background transition-colors duration-300">
-      <LanguageToggle language={language} onToggle={() => setLanguage(language === "bn" ? "en" : "bn")} />
+      {/* Language & Theme toggles */}
+      <LanguageToggle language={language} onToggle={toggleLanguage} />
       <ThemeToggle theme={theme} onToggle={toggleTheme} />
+
+      {/* All components receive language as a prop */}
       <Navigation language={language} />
       <Hero language={language} />
       <EnhancedFeaturesSection language={language} />

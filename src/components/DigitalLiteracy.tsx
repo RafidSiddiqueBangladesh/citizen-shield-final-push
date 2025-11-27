@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
-import LanguageToggle from "@/components/LanguageToggle";
+// Remove the internal LanguageToggle import if you only want the global one
+// import LanguageToggle from "@/components/LanguageToggle"; 
 import {
   Card,
   CardContent,
@@ -10,8 +10,15 @@ import {
 } from "@/components/ui/card";
 import { BookOpen, Users, Video } from "lucide-react";
 
-const DigitalLiteracy = () => {
-  const [language, setLanguage] = useState<"bn" | "en">("bn");
+// 1. Define the props interface
+interface DigitalLiteracyProps {
+  language: "bn" | "en";
+}
+
+// 2. Accept the language prop
+const DigitalLiteracy = ({ language }: DigitalLiteracyProps) => {
+  // 3. REMOVED local state: const [language, setLanguage] = useState<"bn" | "en">("bn");
+  
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -50,7 +57,7 @@ const DigitalLiteracy = () => {
     },
   };
 
-  const t = content[language];
+  const t = content[language]; // Now uses the prop passed from Index.tsx
 
   const activeVideo =
     t.videos.find((v) => v.id === selectedVideoId) || t.videos[0];
@@ -66,10 +73,9 @@ const DigitalLiteracy = () => {
 
   return (
     <div className="min-h-screen bg-background px-4 py-10 max-w-6xl mx-auto">
-      <LanguageToggle
-        language={language}
-        onToggle={() => setLanguage(language === "bn" ? "en" : "bn")}
-      />
+      {/* 4. REMOVED Internal LanguageToggle. 
+         The toggle in Index.tsx now controls this component via props. 
+      */}
 
       {/* ✅ INFO CARD (CLICKABLE) */}
       <Card
@@ -94,8 +100,6 @@ const DigitalLiteracy = () => {
           </ul>
         </CardContent>
       </Card>
-
-      
 
       {/* ✅ OTHER VIDEOS (CLICK = CHANGE QUERY ONLY) */}
       <div className="grid md:grid-cols-2 gap-6">
